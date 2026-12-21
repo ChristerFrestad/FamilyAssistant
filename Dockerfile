@@ -4,15 +4,15 @@
 # with a frontend-builder for the v2 React bundle.
 #
 # Build strategy:
-#   Stage 1a: frontend-builder — node:20-bookworm-slim with Vite. Builds
+#   Stage 1a: frontend-builder — node:22-bookworm-slim with Vite. Builds
 #             client/src/ to /build/public/v2/. The bundle is gitignored
 #             in the git checkout, so without this stage the image would
 #             miss the v2 React app and fall back to legacy v1.
-#   Stage 1b: builder (backend) — node:20-bookworm-slim with the toolchain
+#   Stage 1b: builder (backend) — node:22-bookworm-slim with the toolchain
 #             needed to compile better-sqlite3 (native C++ module).
 #             Installs runtime deps, copies dist files, and pulls the v2
 #             bundle from frontend-builder.
-#   Stage 2:  runtime — node:20-bookworm-slim with tini + gosu for the
+#   Stage 2:  runtime — node:22-bookworm-slim with tini + gosu for the
 #             entrypoint permissions fix. Copies node_modules, server/,
 #             public/ (incl. /v2/), and scripts/ from the builder.
 #
@@ -50,7 +50,7 @@
 # Cache-strategi: separat stage betyr at frontend-stagen kun rebuilds når
 # package-lock.json eller client/** endres. Endringer kun i server/ gjør
 # at denne stagen treffer Docker layer-cache og hopper rett til neste.
-FROM node:20-bookworm-slim AS frontend-builder
+FROM node:22-bookworm-slim AS frontend-builder
 
 WORKDIR /build
 
@@ -78,9 +78,9 @@ RUN node scripts/build-marketing.js
 # Stage 1b: Backend builder
 # ============================================================================
 # TODO: Pin til spesifikk SHA256 digest for reproducerbare builds:
-#   FROM node:20-bookworm-slim@sha256:<hash> AS builder
+#   FROM node:22-bookworm-slim@sha256:<hash> AS builder
 # Oppdater digest ved Node.js-oppdateringer.
-FROM node:20-bookworm-slim AS builder
+FROM node:22-bookworm-slim AS builder
 
 # Installer minimum build-toolchain for better-sqlite3
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -116,14 +116,14 @@ COPY --from=frontend-builder /build/marketing/fonts ./marketing/fonts
 RUN NODE_ENV=test node -e "require('./server/config')"
 
 # ============================================================================
-# Stage 2: Runtime (node:20-bookworm-slim)
+# Stage 2: Runtime (node:22-bookworm-slim)
 # ============================================================================
 # Runtime uses slim instead of distroless so the entrypoint script can chown
 # /app/data at startup. Portainer-managed Docker volumes (and bind-mounts to
 # root-owned host paths) start out as root:root; a non-root process cannot
 # mkdir inside them, which caused EACCES on /app/data/backups. tini handles
 # PID 1 signals; gosu drops from root to the node user before running node.
-FROM node:20-bookworm-slim AS runtime
+FROM node:22-bookworm-slim AS runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     tini gosu ca-certificates \
@@ -138,7 +138,7 @@ LABEL org.opencontainers.image.source="https://github.com/ChristerFrestad/Family
 
 WORKDIR /app
 
-# App files owned by the node user (UID/GID 1000, baked into node:20-slim).
+# App files owned by the node user (UID/GID 1000, baked into node:22-slim).
 COPY --from=builder --chown=node:node /build/node_modules ./node_modules
 COPY --from=builder --chown=node:node /build/server ./server
 COPY --from=builder --chown=node:node /build/public ./public

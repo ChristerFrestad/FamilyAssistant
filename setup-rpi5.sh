@@ -9,8 +9,8 @@ echo "Setting up FamilyAssistant on Raspberry Pi 5..."
 
 # 1. Check Node.js
 if ! command -v node &> /dev/null; then
-  echo "Installing Node.js 20 LTS..."
-  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+  echo "Installing Node.js 22 LTS..."
+  curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
   sudo apt-get install -y nodejs
 fi
 echo "Node.js $(node -v)"

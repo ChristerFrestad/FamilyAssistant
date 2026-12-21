@@ -59,7 +59,7 @@ scp -r FamilyAssistant/ pi@raspberrypi.local:~
 ## 2. Install Node.js
 
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 

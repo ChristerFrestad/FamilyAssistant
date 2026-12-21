@@ -542,7 +542,7 @@ commits. Each merge commit shall:
 
 | Trigger | Jobs that run |
 |---|---|
-| PR push (feature branch) | lint, typecheck, unit tests (Linux Node 20 only), coverage gate, npm audit |
+| PR push (feature branch) | lint, typecheck, unit tests (Linux Node 22 only), coverage gate, npm audit |
 | Merge to `main` (push event) | Cross-platform matrix (Linux 20/22, macOS, Windows) |
 | Weekly cron Sunday 02:00 UTC | OSV vulnerability scan, SBOM generation, performance regression |
 

@@ -63,7 +63,7 @@ npm ci                        # not 'npm install'
 npm run ci                    # verify everything is green locally
 ```
 
-Node 20.x or 22.x. SQLite support via `better-sqlite3` (native binding
+Node 22.x. SQLite support via `better-sqlite3` (native binding
 built by `npm ci`) or `sql.js` as a fallback.
 
 ---
@@ -195,7 +195,7 @@ All PRs must pass:
 | `npm audit --omit=dev` | 0 high+ |
 | OSV-scan | 0 high+/critical |
 
-CI runs everything on Linux/macOS/Windows × Node 20/22.
+CI runs everything on Linux/macOS/Windows × Node 22.
 
 ---
 
@@ -284,10 +284,9 @@ Configure via the GitHub UI: **Settings → Branches → Add branch ruleset**
 - ☑ **Require status checks to pass before merging**
   - ☑ Require branches to be up to date before merging
   - **Required checks** (all must exist in `ci.yml` first):
-    - `Test (Node 20.x, ubuntu-latest)`
     - `Test (Node 22.x, ubuntu-latest)`
-    - `Test (Node 20.x, macos-latest)`
-    - `Test (Node 20.x, windows-latest)`
+    - `Test (Node 22.x, macos-latest)`
+    - `Test (Node 22.x, windows-latest)`
     - `Coverage gate`
     - `Security audit`
     - `SBOM generation`

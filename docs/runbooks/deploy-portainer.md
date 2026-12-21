@@ -19,7 +19,7 @@ sudo mkdir -p /srv/familyassistant-data
 sudo chown -R 1000:1000 /srv/familyassistant-data
 ```
 
-UID 1000 = the `node` user in `node:20-bookworm-slim` (current runtime image).
+UID 1000 = the `node` user in `node:22-bookworm-slim` (current runtime image).
 The entrypoint also chowns `/app/data` via `gosu` on start. Prefer the
 named volume `familyassistant_data` from `docker-compose.yml` unless you
 need host-path backups over SSH.

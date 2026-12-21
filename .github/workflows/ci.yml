@@ -8,15 +8,15 @@ name: CI
 # reduction in compute without loss of safety.
 #
 # Trigger policy:
-#   - pull_request: minimal PR-gate (Linux Node 20 only)
+#   - pull_request: minimal PR-gate (Linux Node 22 only)
 #   - push to main:  full cross-platform matrix (4 combos)
 #   - schedule:      Sunday 02:00 UTC weekly — OSV vulnerability + SBOM
 #                    generation (both are heavy and don't need per-PR runs)
 #
 # Branch-protection job names preserved so existing required-status-checks
 # keep matching:
-#   - "Test (Node 20.x, ubuntu-latest)" — always runs, is the PR gate
-#   - "Test (Node 20.x, macos-latest)" / "... windows-latest" / "... 22.x" —
+#   - "Test (Node 22.x, ubuntu-latest)" — always runs, is the PR gate
+#   - "Test (Node 22.x, macos-latest)" / "... windows-latest" —
 #     run only on main-push or schedule
 #   - "Coverage gate" — always runs (small, important)
 #   - "Security audit" — always runs (cheap)
@@ -40,11 +40,11 @@ concurrency:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # PR-gate: Linux Node 20 only. Runs on EVERY trigger. This is the single
+  # PR-gate: Linux Node 22 only. Runs on EVERY trigger. This is the single
   # required status check for PR merge per branch protection.
   # ---------------------------------------------------------------------------
   test:
-    name: Test (Node 20.x, ubuntu-latest)
+    name: Test (Node 22.x, ubuntu-latest)
     runs-on: ubuntu-latest
 
     steps:
@@ -53,10 +53,10 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Setup Node.js 20.x
+      - name: Setup Node.js 22.x
         uses: actions/setup-node@v7
         with:
-          node-version: '20.x'
+          node-version: '22.x'
           cache: npm
 
       - name: Install dependencies
@@ -101,11 +101,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: 'macos-latest',   node: '20.x' }
-          # Windows: Node 22 — better-sqlite3 has no prebuild for the latest
-          # Node 20.x on win32, and node-gyp cannot use VS 18 "Enterprise"
-          # on GHA runners (unknown version). Node 22 has prebuilds; msvc
-          # is still wired as a fallback if a future ABI needs a rebuild.
+          - { os: 'macos-latest',   node: '22.x' }
+          # Windows: Node 22 LTS. better-sqlite3 13 is N-API; msvc is still
+          # wired as a fallback if a future target needs a rebuild.
           - { os: 'windows-latest', node: '22.x' }
           - { os: 'ubuntu-latest',  node: '22.x' }
 
@@ -164,10 +162,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js 20.x
+      - name: Setup Node.js 22.x
         uses: actions/setup-node@v7
         with:
-          node-version: '20.x'
+          node-version: '22.x'
           cache: npm
 
       - name: Install dependencies
@@ -182,7 +180,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: coverage-node20
+          name: coverage-node22
           path: coverage.txt
           retention-days: 14
 
@@ -200,7 +198,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20.x'
+          node-version: '22.x'
           cache: npm
 
       - name: Install dependencies
@@ -230,7 +228,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20.x'
+          node-version: '22.x'
           cache: npm
 
       - name: Install dependencies
