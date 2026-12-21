@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 # Check Node.js
 if ! command -v node &> /dev/null; then
   echo "Node.js is not installed. Install with:"
-  echo "   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -"
+  echo "   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -"
   echo "   sudo apt install -y nodejs"
   exit 1
 fi

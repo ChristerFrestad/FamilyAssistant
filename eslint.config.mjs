@@ -27,7 +27,7 @@ export default [
 
   js.configs.recommended,
 
-  // Backend (server/, scripts/) - CommonJS, Node 20+
+  // Backend (server/, scripts/) - CommonJS, Node 22+
   {
     files: ['server/**/*.js', 'scripts/**/*.js'],
     languageOptions: {

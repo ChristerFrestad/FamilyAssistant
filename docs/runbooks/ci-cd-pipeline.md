@@ -7,13 +7,13 @@
 ### `.github/workflows/ci.yml` — Test + lint + audit
 
 **Triggers:**
-- `pull_request` to main → minimal PR gate (Linux Node 20 only)
+- `pull_request` to main → minimal PR gate (Linux Node 22 only)
 - `push` to main → full cross-platform matrix (4 combos)
 - `schedule` Sunday 02:00 UTC → OSV vulnerability scan + SBOM generation
 
 **Jobs:**
-- `Test (Node 20.x, ubuntu-latest)` — required PR check; lint + typecheck + tests + coverage gate
-- `Test (Node 20.x, macos-latest)` / `windows-latest` / `Test (Node 22.x, ubuntu-latest)` — main-push only
+- `Test (Node 22.x, ubuntu-latest)` — required PR check; lint + typecheck + tests + coverage gate
+- `Test (Node 22.x, macos-latest)` / `windows-latest` — main-push only
 - `Coverage gate` — always (lines ≥ 80%, branches ≥ 68%, functions ≥ 72%)
 - `Security audit` — always (`npm audit --omit=dev --audit-level=high`)
 - `SBOM generation` — main-push + schedule
@@ -94,14 +94,13 @@ stacks should pin to `:main` (auto-updates) or `:sha-XXXX`/`:1.4.0`
 ## Branch-protection requirements
 
 Required status checks on PR merge:
-- `Test (Node 20.x, ubuntu-latest)`
+- `Test (Node 22.x, ubuntu-latest)`
 - `Coverage gate`
 - `Security audit`
 
 Optional (informational on PR, blocking on main-push):
-- `Test (Node 20.x, macos-latest)`
-- `Test (Node 20.x, windows-latest)`
-- `Test (Node 22.x, ubuntu-latest)`
+- `Test (Node 22.x, macos-latest)`
+- `Test (Node 22.x, windows-latest)`
 - `SBOM generation`
 - `OSV vulnerability scan`
 

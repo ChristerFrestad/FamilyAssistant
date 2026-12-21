@@ -13,9 +13,9 @@ GitHub Actions runs the following three jobs on every push and pull request agai
 
 | Job | Description | Matrix |
 |---|---|---|
-| `test` | Lint + format + tests | Node 20.x, Node 22.x (ubuntu-latest) |
-| `coverage` | Native Node coverage + gate | Node 20.x |
-| `security` | npm audit (runtime deps) | Node 20.x |
+| `test` | Lint + format + tests | Node 22.x (ubuntu-latest) |
+| `coverage` | Native Node coverage + gate | Node 22.x |
+| `security` | npm audit (runtime deps) | Node 22.x |
 
 Workflow file: `.github/workflows/ci.yml`.
 
@@ -61,7 +61,7 @@ npm run audit:prod
 - Gate: `prettier --check` must yield 0 mismatches.
 
 ### Coverage gate (`scripts/coverage-gate.js`)
-Based on native Node 20 `--experimental-test-coverage`:
+Based on native Node `--experimental-test-coverage`:
 
 | Metric | Baseline 2026-04-10 | Threshold (fails if below) |
 |---|---|---|

@@ -116,7 +116,7 @@ The app lives at the site root (`/`, `/login`, `/dashboard`, `/recipes`, `/calen
 
 ## Stack
 
-- Node.js 20–22, no web framework — `node:http` + a small router
+- Node.js 22 LTS, no web framework — `node:http` + a small router
 - SQLite via `better-sqlite3` (optional `sql.js` fallback)
 - Zod, pino, Vite, React 19, TypeScript, Tailwind
 - Auth: session cookie (`fa_session`, HttpOnly, SameSite=Lax; `Secure` only on HTTPS)

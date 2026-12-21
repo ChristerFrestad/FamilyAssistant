@@ -270,26 +270,41 @@ describe('Settings — family name (inline edit)', () => {
 
 describe('Settings — GDPR export', () => {
   test('clicking export calls /api/me/export', async () => {
-    fetchSpy.mockImplementation((input: RequestInfo | URL) => {
-      const url = typeof input === 'string' ? input : input.toString();
-      if (url === '/api/family') return Promise.resolve(jsonResponse(200, FAMILY_PAYLOAD));
-      if (url === '/api/me/export') {
-        return Promise.resolve(jsonResponse(200, { exportVersion: 1, user: { email: 'x@y' } }));
-      }
-      return Promise.reject(new Error(`Unmocked: ${url}`));
+    // jsdom 30.1 stores Blob internals in a private field. Vitest 4's
+    // URL.createObjectURL compat layer still looks up the old impl
+    // symbol and throws. Stub the download helpers the same way
+    // DataExportButton.test.tsx already does.
+    const createObjectURL = vi.fn(() => 'blob:mock');
+    vi.stubGlobal('URL', {
+      ...URL,
+      createObjectURL,
+      revokeObjectURL: vi.fn(),
     });
-    mountSettings();
-    await waitFor(() => expect(screen.getByTestId('settings-export-button')).toBeInTheDocument());
+    try {
+      fetchSpy.mockImplementation((input: RequestInfo | URL) => {
+        const url = typeof input === 'string' ? input : input.toString();
+        if (url === '/api/family') return Promise.resolve(jsonResponse(200, FAMILY_PAYLOAD));
+        if (url === '/api/me/export') {
+          return Promise.resolve(jsonResponse(200, { exportVersion: 1, user: { email: 'x@y' } }));
+        }
+        return Promise.reject(new Error(`Unmocked: ${url}`));
+      });
+      mountSettings();
+      await waitFor(() => expect(screen.getByTestId('settings-export-button')).toBeInTheDocument());
 
-    fireEvent.click(screen.getByTestId('settings-export-button'));
-    await waitFor(() => {
-      type FetchCall = [RequestInfo | URL, RequestInit | undefined];
-      const allCalls = fetchSpy.mock.calls as unknown as FetchCall[];
-      const urls = allCalls.map(([input]) =>
-        typeof input === 'string' ? input : input.toString()
-      );
-      expect(urls).toContain('/api/me/export');
-    });
+      fireEvent.click(screen.getByTestId('settings-export-button'));
+      await waitFor(() => {
+        type FetchCall = [RequestInfo | URL, RequestInit | undefined];
+        const allCalls = fetchSpy.mock.calls as unknown as FetchCall[];
+        const urls = allCalls.map(([input]) =>
+          typeof input === 'string' ? input : input.toString()
+        );
+        expect(urls).toContain('/api/me/export');
+      });
+      await waitFor(() => expect(createObjectURL).toHaveBeenCalled());
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

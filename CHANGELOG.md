@@ -6,6 +6,15 @@ og versjonering følger [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed — Node 22 LTS, Vite 8, and deferred Dependabot majors
+
+Runtime moves from Node 20 to Node 22 LTS (`engines`, Docker
+`node:22-bookworm-slim`, GitHub Actions, install scripts). Frontend
+build moves from Vite 6 to Vite 8 with `@vitejs/plugin-react` 6.
+Absorbs Dependabot #208, #209, and #210: `better-sqlite3` 13,
+`jsdom` 30, and `@vitejs/plugin-react` 6. Database schema and
+migrations are unchanged.
+
 ### Changed — New-family seed no longer auto-shops branded household packs
 
 A freshly onboarded family used to get the full demo consumable catalog

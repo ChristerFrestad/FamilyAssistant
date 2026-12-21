@@ -7,7 +7,7 @@
 # done.
 #
 # Steps:
-#   1. Node 20 LTS (via nodesource)
+#   1. Node 22 LTS (via nodesource)
 #   2. Build deps for better-sqlite3 (build-essential, python3)
 #   3. npm ci --omit=dev
 #   4. data/ + backups/ directories
@@ -83,23 +83,23 @@ log "Working directory: $SCRIPT_DIR"
 log "User: $(whoami)"
 
 # ============================================================
-# 1. Node.js 20 LTS
+# 1. Node.js 22 LTS
 # ============================================================
 install_node() {
   log "Checking Node.js..."
   if command -v node >/dev/null 2>&1; then
     local v
     v="$(node -v | sed 's/v//' | cut -d. -f1)"
-    if [[ "$v" -ge 20 ]]; then
+    if [[ "$v" -ge 22 ]]; then
       ok "Node.js $(node -v) already installed"
       return
     fi
-    warn "Node.js $(node -v) is too old (need >= 20)"
+    warn "Node.js $(node -v) is too old (need >= 22)"
   fi
 
-  log "Installing Node.js 20 LTS via nodesource..."
+  log "Installing Node.js 22 LTS via nodesource..."
   need_root_for "Node.js install"
-  curl -fsSL https://deb.nodesource.com/setup_20.x | run_sudo -E bash -
+  curl -fsSL https://deb.nodesource.com/setup_22.x | run_sudo -E bash -
   run_sudo apt-get install -y nodejs
   ok "Node.js $(node -v) installed"
 }

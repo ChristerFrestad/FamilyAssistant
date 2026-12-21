@@ -2777,3 +2777,44 @@ oppretter PR. Inntil da: 5 lokale commits står klare på branch
 chore/post-public-improvements.
 
 ---
+
+2026-12-21 – Node 22 LTS + Vite 8 og utsatte Dependabot-majorer
+
+Task: Oppgrader runtime fra Node 20 / Vite 6 til Node 22 LTS / Vite 8,
+og absorber #208 plugin-react 6, #209 jsdom 30, #210 better-sqlite3 13.
+
+Analysis: docs/analyses/2026-12-21-node22-vite8-upgrade.md
+- Journey: 3 hovedløp (CI/dev, Docker/Portainer, bare-metal), dybde 2.3.2
+- Edge cases: 12
+- Decisions: 5, alle med anbefaling
+- Portainer risk: yes (Dockerfile base image + install.sh)
+
+Plan: analyse-commit, deretter én oppgraderingscommit for runtime,
+deps, CI, Docker og install; kun nødvendige testjusteringer.
+
+Done:
+- Branch: cursor/node22-vite8-upgrade-681f
+- Commits: 2 (analyse + oppgradering)
+- Files changed: runtime/CI/Docker/install/docs + lockfile + én klienttest
+- Tests added: 0 nye; Settings GDPR-eksport stubber URL.createObjectURL
+  for jsdom 30.1 + Vitest 4
+- DOMAIN_MODEL.md updated: no
+- Deviation from plan: jsdom 30.1 krevde Blob-stub i Settings-testen
+
+Security: Ingen nye endepunkter. Produksjons-audit 0. Dev-audit 8
+(5 moderate, 3 high) i transitive toolchain-pakker.
+
+ISO 25010: Compatibility endres fordi Node 20 fjernes (tilsiktet).
+Øvrige karakteristikker i praksis uendret.
+
+Status: waiting-for-operator (PR åpnes, ikke merge)
+
+Decisions the operator must make (with recommendation):
+Oppdatere required status checks fra Node 20-jobbnavn til
+`Test (Node 22.x, ubuntu-latest)` hvis branch protection pinner de
+gamle navnene. Anbefaling: oppdater checks før merge.
+
+Next: Review PR, bekreft Docker multiarch CI, godkjenn merge.
+Ikke merge uten eksplisitt OK. Portainer-risiko krever operatør.
+
+---
